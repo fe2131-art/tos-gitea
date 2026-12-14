@@ -20,7 +20,7 @@ Releases) follows the TOS 7 Application Development Guide, Chapter 9
 
 The package runs the **official upstream Docker image**
 `gitea/gitea:28.4.0` (multi-architecture: `linux/amd64` +
-`linux/arm64`), pinned to a fixed version tag. It starts as root and the image's own entrypoint drops the server process to the unprivileged `git` user, uses no privileged mode and no host networking, and stores all
+`linux/arm64`), pinned to a fixed version tag. Version 28.4.0-1 runs the container as the unprivileged user 1000:1000 (V1 rectification; the image entrypoint performs no root-only step, it just starts the server). It uses no privileged mode and no host networking, and stores all
 data under the TOS application data root (`DockerAppData/gitea-fe2131art/`):
 
 - `data/` — repositories, database and configuration (`/data`)
@@ -46,10 +46,10 @@ specification check (`-c`) with "check passed" (29/29 rules, 0 warnings).
 ## Building the package
 
 ```bash
-python3 build_packages.py --app gitea --publisher "<your registered developer name>"
+python3 build_packages.py
 ```
 
-This regenerates `dist/gitea/<platform>/gitea-fe2131art.tar.gz`
+This regenerates `dist/<platform>/gitea_<platform>.tar.gz`
 (plus `.sha256`) from the sources in `src/`. The publisher string must
 match the developer name registered on the
 [TOS Developer Platform](https://developer.terra-master.com).
@@ -61,7 +61,7 @@ please open an issue in this repository.
 
 Upstream project: https://github.com/go-gitea/gitea
 
-## License & attribution
+## Licence & attribution
 
 Gitea is developed by The Gitea Authors and contributors and is licensed
 under the **MIT License**. The full upstream license text is included in
@@ -80,4 +80,4 @@ Privacy policy: this package stores all application data only in its TOS data fo
 
 ## Third-party API disclosure
 
-Third-party API disclosure: this packaging adds no third-party API calls, analytics or telemetry of its own. Any external connections are made by the upstream application itself as part of its own features (such as integrations, notifications or update checks that the user configures or enables), sending only the data needed for those features to the destinations involved; see the upstream documentation linked above for details.
+Third-party API disclosure: this package makes no automatic external calls and sends no telemetry; the optional version check (cron.update_checker, dl.gitea.io) is disabled by default. Git remote operations contact only the remotes you configure.
